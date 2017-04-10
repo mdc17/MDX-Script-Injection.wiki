@@ -1,44 +1,174 @@
-<p><strong>MDX Script Injection</strong> - code into an #<strong>SSAS</strong> cube's #<b>MDX</b> Script - inject and enlarge MDX script. The MDX script can be easily updated or extended with code without the need to deploy the cube again. This can be very
- useful when MDX script&nbsp; will dynamically expand to for e.g. </p>
+
+<h2>MDX Script Injection v.3.7</h2>
+<h3>How to use MDX Script Injection</h3>
+<ol>
+<li>Add&nbsp; &lt;MDXInjection/&gt; tags as <font color="#ff0000"><strong>comment</strong></font>&nbsp; between block comment mark like
+<strong><font color="#4bacc6">/*…*/ </font></strong>in the calculation script of the cube.
+</li><li>Deploy SSAS solution onto Analysis Server. </li><li>Process the cube, in minimal run one structure process. </li><li>Open comandline and execute mdc.CubeManager.exe with parameter.</li></ol>
+<h3>Comandline Syntax</h3>
+<p>mdc.CubeManager.exe</p>
+<p>/Server:&nbsp; &lt;string&gt;&nbsp;&nbsp;&nbsp;&nbsp; server\instance name (short form /Ser)<br>
+/Catalog: &lt;string&gt;&nbsp;&nbsp;&nbsp;&nbsp; catalog name (short form /Cat)<br>
+/Cube:&nbsp;&nbsp;&nbsp; &lt;string&gt;&nbsp;&nbsp;&nbsp;&nbsp; cube name (short form /Cu)</p>
+<h3>Element</h3>
 <ul>
-<li>update cube side SETs </li><li>generate SETs from external data source like SQL querys or XML content </li><li>create dynamic CALCULATE statement </li><li>create ore change CALCULATE MEBER, SCOPE, ACTION without using Cube Designer or the SQL Server Data Tools (SSDT)
-</li><li>update partial section or whole MDX script from external</li></ul>
-<h4>Concept</h4>
-<p>With MDX script injection, add tag in the calculation script of the cube.&nbsp; After cube is deployed on Analysis Server the MDX Script Injection modifies the calculation script. The tool evaluates and replaces all inject-sections with static MDX code without
- the need of expensive StrToSet() conversions. The injection program must be executed only once after a new cube script has been deployed.
-</p>
-<p>MDX Script Injection is placed in comment sections on calculation script. All declarations are in XML. The definition with the data source and the query is declared in
-<i>&lt;InjectionDefinition/&gt;</i> tag. Each Injection has one unique id. The query results are placed between
-<i>&lt;InjectionBegin/&gt;</i>&nbsp; and <i>&lt;InjectionEnd/&gt;</i> tag. </p>
-<p>The following example shows the MDX-Script of a cube deployed from SSAS solution (please see the
-<a href="https://mdxscriptinjection.codeplex.com/documentation">documentation</a> for the complete tag)
-</p>
-<div id="codeSnippetWrapper" style="overflow:auto; font-size:8pt; border-top:silver 1px solid; font-family:'Courier New',courier,monospace; border-right:silver 1px solid; width:97.5%; border-bottom:silver 1px solid; padding-bottom:4px; direction:ltr; text-align:left; padding-top:4px; padding-left:4px; margin:20px 0px 10px; border-left:silver 1px solid; line-height:12pt; padding-right:4px; max-height:200px; background-color:#f4f4f4">
-<pre id="codeSnippet" style="border-top-style:none; overflow:visible; font-size:8pt; font-family:'Courier New',courier,monospace; width:100%; border-bottom-style:none; color:black; padding-bottom:0px; direction:ltr; text-align:left; padding-top:0px; border-right-style:none; padding-left:0px; margin:0em; border-left-style:none; line-height:12pt; padding-right:0px; background-color:#f4f4f4"><span style="color:#008000">/* &lt;InjectionDefinition UniqueId='[Geography].[City] by localsource'&gt;</span><br><span style="color:#008000">   &lt;QueryCommand&gt;</span><br><span style="color:#008000">   SELECT DISTINCT [City] FROM [dbo].[DimGeography] WHERE [StateProvinceCode] = 'CA'</span><br><span style="color:#008000">   &lt;/QueryCommand&gt;  </span><br><span style="color:#008000"> &lt;/InjectionDefinition&gt; */</span><br> <br>CREATE SET [MyGeographyExample]<br>AS{<br>   <span style="color:#008000">/*&lt;InjectionBegin UniqueId='[Geography].[City]'/&gt;*/</span><br>   <span style="color:#008000">/*&lt;InjectionEnd UniqueId='[Geography].[City]'/&gt;*/</span><br>  };<br> <br></pre>
-<br>
-</div>
-<p>MDX-Script after MDX Script Injection was executed</p>
-<div id="codeSnippetWrapper" style="overflow:auto; font-size:8pt; border-top:silver 1px solid; font-family:'Courier New',courier,monospace; border-right:silver 1px solid; width:97.5%; border-bottom:silver 1px solid; padding-bottom:4px; direction:ltr; text-align:left; padding-top:4px; padding-left:4px; margin:20px 0px 10px; border-left:silver 1px solid; line-height:12pt; padding-right:4px; max-height:200px; background-color:#f4f4f4">
-<pre id="codeSnippet" style="border-top-style:none; overflow:visible; font-size:8pt; font-family:'Courier New',courier,monospace; width:100%; border-bottom-style:none; color:black; padding-bottom:0px; direction:ltr; text-align:left; padding-top:0px; border-right-style:none; padding-left:0px; margin:0em; border-left-style:none; line-height:12pt; padding-right:0px; background-color:#f4f4f4"><p><span style="color:#008000">/* &lt;InjectionDefinition UniqueId='[Geography].[City] by localsource'&gt;</span><br><span style="color:#008000">   &lt;QueryCommand&gt;</span><br><span style="color:#008000">   SELECT DISTINCT [City] FROM [dbo].[DimGeography] WHERE [StateProvinceCode] = 'CA'</span><br><span style="color:#008000">   &lt;/QueryCommand&gt;  </span><br><span style="color:#008000"> &lt;/InjectionDefinition&gt; */</span><br> <br>CREATE SET [MyGeographyExample]<br>AS{<br>   <span style="color:#008000">/*&lt;InjectionBegin UniqueId='[Geography].[City]'/&gt;*/<br></span>   [Geography].[City].[Alhambra], [Geography].[City].[Alpine], [Geography].[City].[Auburn], [Geography].[City].[Baldwin Park], [Geography].[City].[Barstow], [Geography].[City].[Bell Gardens], [Geography].[City].[Bellflower], [Geography].[City].[Berkeley], [Geography].[City].[Beverly Hills], [Geography].[City].[Burbank], [Geography].[City].[Burlingame], [Geography].[City].[Camarillo], [Geography].[City].[Canoga Park], [Geography].[City].[Carson], [Geography].[City].[Cerritos], [Geography].[City].[Chula Vista], [Geography].[City].[Citrus Heights], [Geography].[City].[City Of Commerce], [Geography].[City].[Colma], [Geography].[City].[Concord], [Geography].[City].[Coronado], [Geography].[City].[Culver City], [Geography].[City].[Daly City], [Geography].[City].[Downey], [Geography].[City].[El Cajon], [Geography].[City].[El Segundo], [Geography].[City].[Elk Grove], [Geography].[City].[Escondido], [Geography].[City].[Eureka], [Geography].[City].[Fontana], [Geography].[City].[Fremont], [Geography].[City].[Fullerton], [Geography].[City].[Gilroy], [Geography].[City].[Glendale], [Geography].[City].[Grossmont], [Geography].[City].[Hanford], [Geography].[City].[Hayward], [Geography].[City].[Imperial Beach], [Geography].[City].[Irvine], [Geography].[City].[La Jolla], [Geography].[City].[La Mesa], [Geography].[City].[Lake Elsinore], [Geography].[City].[Lakewood], [Geography].[City].[Lemon Grove], [Geography].[City].[Lincoln Acres], [Geography].[City].[Long Beach], [Geography].[City].[Los Angeles], [Geography].[City].[Mill Valley], [Geography].[City].[Milpitas], [Geography].[City].[Modesto], [Geography].[City].[Monrovia], [Geography].[City].[National City], [Geography].[City].[Newark], [Geography].[City].[Newport Beach], [Geography].[City].[Norwalk], [Geography].[City].[Novato], [Geography].[City].[Oakland], [Geography].[City].[Ontario], [Geography].[City].[Orange], [Geography].[City].[Oxnard], [Geography].[City].[Palo Alto], [Geography].[City].[Pleasanton], [Geography].[City].[Redlands], [Geography].[City].[Redwood City], [Geography].[City].[Sacramento], [Geography].[City].[San Bruno], [Geography].[City].[San Carlos], [Geography].[City].[San Diego], [Geography].[City].[San Francisco], [Geography].[City].[San Gabriel], [Geography].[City].[San Jose], [Geography].[City].[San Mateo], [Geography].[City].[San Ramon], [Geography].[City].[San Ysidro], [Geography].[City].[Sand City], [Geography].[City].[Santa Ana], [Geography].[City].[Santa Cruz], [Geography].[City].[Santa Monica], [Geography].[City].[Sherman Oaks], [Geography].[City].[Simi Valley], [Geography].[City].[Spring Valley], [Geography].[City].[Stockton], [Geography].[City].[Torrance], [Geography].[City].[Trabuco Canyon], [Geography].[City].[Union City], [Geography].[City].[Upland], [Geography].[City].[Vacaville], [Geography].[City].[Van Nuys], [Geography].[City].[Visalia], [Geography].[City].[Vista], [Geography].[City].[Walnut Creek], [Geography].[City].[West Covina], [Geography].[City].[Whittier], [Geography].[City].[Woodland Hills]<br>   <span style="color:#008000">/*&lt;InjectionEnd UniqueId='[Geography].[City]'/&gt;*/</span><br>  };<br> <br></p></pre>
-<br>
-</div>
-<p>More example please, check <a href="https://mdxscriptinjection.codeplex.com/documentation#Example">
-example</a> list on documentation.</p>
-<h4>Advantage</h4>
+<li><a href="https://mdxscriptinjection.codeplex.com/wikipage?title=MDXInjection%20">MDXInjection</a>
 <ul>
-<li>no embedded assembly call by querying the cube </li><li>no performance overhead querying the cube </li><li>no negative impact on cube cache</li></ul>
-<p>MDX Script Injection solution results in the best query performance (NO StrToSet, NO embedded SQL queries).&nbsp; Exception: only in cases where set definition often changes during the day and there is a need to have dynamic up-to-date set definitions in
- the cube, you may opt for other approach at the cost of reduced query performance.
-</p>
-<h4>Supported data source</h4>
+<li><a title="InjectionDefinition" href="https://mdxscriptinjection.codeplex.com/wikipage?title=InjectionDefinition%20Element">InjectionDefinition</a>
 <ul>
-<li>SQLNIC, OLEDB, ODBC </li><li>XML</li></ul>
-<h4>**Community Edition**</h4>
-<p>The Community Edition is a available free of charge under the current project license. An
-<b>Enterprise Edition</b> (licensed per server instance) is available from me. <i>
-<b>You may send your request thru the CodePlex contact.</b></i><br>
-The Enterprise Edition includes <b>extended features</b> like </p>
-<ul>
-<li>Unlimited number of InjectionDefinition on executes. </li><li>different execution mode to reduce update time on execution (OnDemand and Enforce)
-</li><li>support XML files as data source.</li></ul>
+<li><a title="ProcessStatus" href="https://mdxscriptinjection.codeplex.com/wikipage?title=ProcessStatus%20Element">ProcessStatus</a>
+</li><li><a href="https://mdxscriptinjection.codeplex.com/wikipage?title=ConnectionString%20Element">ConnectionString</a>
+</li><li><a href="https://mdxscriptinjection.codeplex.com/wikipage?title=QueryCommand%20Element">QueryCommand</a>
+</li><li><a href="https://mdxscriptinjection.codeplex.com/wikipage?title=DelimiterString%20Element">DelimiterString</a>
+</li><li><a href="https://mdxscriptinjection.codeplex.com/wikipage?title=RowItemStringFormat%20Element">RowItemStringFormat</a>
+</li><li><a href="https://mdxscriptinjection.codeplex.com/wikipage?title=LastHandling%20Element">LastHandling</a>
+</li><li><a href="https://mdxscriptinjection.codeplex.com/wikipage?title=StatusMessage%20Element">StatusMessage</a></li></ul>
+</li></ul>
+</li><li><a href="https://mdxscriptinjection.codeplex.com/wikipage?title=InjectionBegin%20Element">InjectionBegin</a>
+</li><li><a href="https://mdxscriptinjection.codeplex.com/wikipage?title=InjectionEnd%20Element">InjectionEnd</a></li></ul>
+<h3><a name="Example">Example calculation script</a></h3>
+<blockquote>
+<ol>
+<li>Example simple union using data source view connection string </li><li>Example query Adventure Works DW using data source view connection string </li><li>Example query Adventure Works DW using local connection string </li><li>Example xPath query using local XML source</li></ol>
+</blockquote>
+<p></p>
+<hr>
+<h3>1. Example </h3>
+<p>Simple union using data source view connection string</p>
+<pre><span style="color:green">/*
+&lt;MDXInjection&gt;
+&lt;InjectionDefinition UniqueId='[UnionExample]'&gt;
+  &lt;ProcessStatus&gt;Unprocessed&lt;/ProcessStatus&gt;
+  &lt;QueryCommand&gt;
+       SELECT 2
+       UNION ALL
+       SELECT 3
+  &lt;/QueryCommand&gt;  
+  &lt;ConnectionString&gt;Adventure Works DW&lt;/ConnectionString&gt;
+  &lt;LastHandling&gt;2010-06-06T12:59:46.2958023&#43;02:00&lt;/LastHandling&gt;
+  &lt;StatusMessage&gt;&lt;/StatusMessage&gt;
+&lt;/InjectionDefinition&gt;
+&lt;/MDXInjection&gt;
+*/
+
+</span><span style="color:blue">CREATE SET </span>[MyUnionExample1]
+<span style="color:blue">AS
+</span>{    <span style="color:green">/*&lt;InjectionBegin UniqueId='[UnionExample]'/&gt;*/
+    /*&lt;InjectionEnd UniqueId='[UnionExample]'/&gt;*/
+</span>};</pre>
+<p>&nbsp;</p>
+<p>Result</p>
+<pre><span style="color:blue">CREATE SET </span>[MyUnionExample1]
+<span style="color:blue">AS
+</span>{    <span style="color:green">/*&lt;InjectionBegin UniqueId='[UnionExample]'/&gt;*/
+    </span>2, 3
+    <span style="color:green">/*&lt;InjectionEnd UniqueId='[UnionExample]'/&gt;*/
+</span>};</pre>
+<p>&nbsp;</p>
+<hr>
+<h3>2. Example </h3>
+<p>Connection is taken from Analysis data source view</p>
+<pre><span style="color:green">/*
+&lt;MDXInjection&gt;
+&lt;InjectionDefinition UniqueId='[Geography].[City] by localsource'&gt;
+  &lt;ProcessStatus&gt;Unprocessed&lt;/ProcessStatus&gt;
+  &lt;ConnectionString&gt;Adventure Works DW&lt;/ConnectionString&gt;
+  &lt;QueryCommand&gt;
+   SELECT DISTINCT [City]
+          FROM [dbo].[DimGeography]
+         WHERE [StateProvinceCode] = 'CA'
+  &lt;/QueryCommand&gt;  
+  &lt;DelimiterString&gt;, &lt;/DelimiterString&gt;
+  &lt;RowItemStringFormat&gt;[{0}]&lt;/RowItemStringFormat&gt;
+  &lt;LastHandling&gt;2010-06-06T12:59:46.2958023&#43;02:00&lt;/LastHandling&gt;
+  &lt;StatusMessage&gt;&lt;/StatusMessage&gt;
+&lt;/InjectionDefinition&gt;
+&lt;/MDXInjection&gt;
+*/
+
+</span><span style="color:blue">CREATE SET </span>[MyGeographyExample2]
+<span style="color:blue">AS
+</span>{   <span style="color:green">/*&lt;InjectionBegin UniqueId='[Geography].[City] by localsource'/&gt;*/
+    /*&lt;InjectionEnd UniqueId='[Geography].[City] by localsource'/&gt;*/
+</span>};
+</pre>
+<p>&nbsp;</p>
+<p>Result</p>
+<pre><span style="color:blue">CREATE SET </span>[MyGeographyExample2]
+<span style="color:blue">AS
+</span>{   <span style="color:green">/*&lt;InjectionBegin UniqueId='[Geography].[City] by localsource'/&gt;*/
+    </span>[Alhambra], [Alpine], [Auburn], [Baldwin Park], [Barstow], …<br>    <span style="color:green">/*&lt;InjectionEnd UniqueId='[Geography].[City] by localsource'/&gt;  */
+</span>};</pre>
+<p>&nbsp;</p>
+<p></p>
+<hr>
+<h3>3. Example</h3>
+<p>Query Adventure Works DW using local connection string.</p>
+<pre><span style="color:green">/*
+&lt;MDXInjection&gt;
+&lt;InjectionDefinition UniqueId='[Geography].[City]'&gt;
+  &lt;ProcessStatus&gt;Unprocessed&lt;/ProcessStatus&gt;
+  &lt;ConnectionString&gt;Provider=SQLNCLI10.1;Data Source=localhost;Persist Security Info=False;Integrated Security=SSPI;Initial Catalog=AdventureWorksDW2008&lt;/ConnectionString&gt;
+  &lt;QueryCommand&gt;
+        SELECT DISTINCT [City]
+          FROM [dbo].[DimGeography]
+         WHERE [StateProvinceCode] = 'CA'
+  &lt;/QueryCommand&gt;  
+  &lt;DelimiterString&gt;, &lt;/DelimiterString&gt;
+  &lt;RowItemStringFormat&gt;[{0}]&lt;/RowItemStringFormat&gt;
+  &lt;LastHandling&gt;2010-06-06T12:59:46.2958023&#43;02:00&lt;/LastHandling&gt;
+  &lt;StatusMessage&gt;&lt;/StatusMessage&gt;
+&lt;/InjectionDefinition&gt;
+&lt;/MDXInjection&gt;
+*/
+
+</span><span style="color:blue">CREATE SET </span>[MyGeographyExample3]
+<span style="color:blue">AS
+</span>{    <span style="color:green">/*&lt;InjectionBegin UniqueId='[Geography].[City]'/&gt;*/
+    /*&lt;InjectionEnd UniqueId='[Geography].[City]'/&gt;*/
+</span>};
+</pre>
+<p>&nbsp;</p>
+<p>Result</p>
+<pre><span style="color:blue">CREATE SET </span>[MyGeographyExample3]
+<span style="color:blue">AS
+</span>{   <span style="color:green">/*&lt;InjectionBegin UniqueId='[Geography].[City] by localsource'/&gt;*/<br></span><span style="color:green">     </span>[Alhambra], [Alpine], [Auburn], [Baldwin Park], [Barstow], …<br>    <span style="color:green">/*&lt;InjectionEnd UniqueId='[Geography].[City] by localsource'/&gt;  */
+</span>};</pre>
+<h3>
+<hr>
+4. Example</h3>
+<p>xPath query using local XML source.</p>
+<pre><span style="color:green">/*
+&lt;MDXInjection&gt;
+&lt;InjectionDefinition UniqueId='[Geography].[City] by XML'&gt;
+  &lt;ProcessStatus&gt;Unprocessed&lt;/ProcessStatus&gt;
+  &lt;ConnectionString&gt;MDXInjection.xml&lt;/ConnectionString&gt;
+  &lt;QueryCommand&gt;//dbo.DimGeography/@City&lt;/QueryCommand&gt;  
+  &lt;LastHandling&gt;2010-06-06T12:59:46.2958023&#43;02:00&lt;/LastHandling&gt;
+  &lt;StatusMessage&gt;&lt;/StatusMessage&gt;
+&lt;/InjectionDefinition&gt;
+&lt;/MDXInjection&gt;
+*/
+
+</span><span style="color:blue">CREATE SET </span>[MyGeographyExample4]
+<span style="color:blue">AS
+</span>{   <span style="color:green">/*&lt;InjectionBegin UniqueId='[Geography].[City] by XML'/&gt;*/
+    /*&lt;InjectionEnd UniqueId='[Geography].[City] by XML'/&gt;*/
+</span>};
+</pre>
+<p>&nbsp;</p>
+<p>Source</p>
+<pre class="csharpcode"><span class="kwrd">&lt;?</span><span class="html">xml</span> <span class="attr">version</span><span class="kwrd">=&quot;1.0&quot;</span> <span class="attr">encoding</span><span class="kwrd">=&quot;utf-8&quot;</span>?<span class="kwrd">&gt;</span>
+<span class="kwrd">&lt;</span><span class="html">root</span><span class="kwrd">&gt;</span>
+<span class="kwrd">&lt;</span><span class="html">dbo.DimGeography</span> City=&quot;Alhambra&quot; <span class="kwrd">/&gt;</span>
+<span class="kwrd">&lt;</span><span class="html">dbo.DimGeography</span> City=&quot;Alpine&quot; <span class="kwrd">/&gt;</span>
+<span class="kwrd">&lt;</span><span class="html">dbo.DimGeography</span> City=&quot;Auburn&quot; <span class="kwrd">/&gt;</span>
+<span class="kwrd">&lt;/</span><span class="html">root</span><span class="kwrd">&gt;</span></pre>
+<p>&nbsp;</p>
+<p>Result</p>
+<pre><span style="color:blue">CREATE SET </span>[MyGeographyExample4]
+<span style="color:blue">AS
+</span>{   <span style="color:green">/*&lt;InjectionBegin UniqueId='[Geography].[City] by localsource'/&gt;*/
+    </span>[Alhambra], [Alpine], [Auburn]<br>    <span style="color:green">/*&lt;InjectionEnd UniqueId='[Geography].[City] by localsource'/&gt;  */
+</span>};</pre>
 </div><div class="ClearBoth">
