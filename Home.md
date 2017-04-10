@@ -1,4 +1,3 @@
-<div class="wikidoc">
 <p><strong>MDX Script Injection</strong> - code into an #<strong>SSAS</strong> cube's #<b>MDX</b> Script - inject and enlarge MDX script. The MDX script can be easily updated or extended with code without the need to deploy the cube again. This can be very
  useful when MDX script&nbsp; will dynamically expand to for e.g. </p>
 <ul>
@@ -42,4 +41,4 @@ The Enterprise Edition includes <b>extended features</b> like </p>
 <ul>
 <li>Unlimited number of InjectionDefinition on executes. </li><li>different execution mode to reduce update time on execution (OnDemand and Enforce)
 </li><li>support XML files as data source.</li></ul>
-</div><div class="ClearBoth"></div>
+</div><div class="ClearBoth">
